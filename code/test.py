@@ -29,8 +29,8 @@ def get_arguments():
 def main():
     args = get_arguments()
 
-    base_dir = args.base_dir if base_dir is None else base_dir
-    param_name = args.param_name if param_name is None else param_name
+    base_dir = args.base_dir
+    param_name = args.param_name
     net = get_model(exp=args.exp, base_param_path=base_dir, param_name=param_name)
     net.cuda()
     save_path = f'{base_dir}/infer/{param_name}/'
